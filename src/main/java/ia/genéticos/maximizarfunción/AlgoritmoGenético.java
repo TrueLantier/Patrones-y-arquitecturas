@@ -40,12 +40,12 @@ public class AlgoritmoGenético {
             return población.get(random.nextInt(población.size()));
         }
 
-        double punto = random.nextDouble(fitnessTotal);
-        double acumulado = 0;
+        double puntoSelección = random.nextDouble(fitnessTotal);
+        double fitnessAcumulado = 0;
 
         for (Individuo individuo: población) {
-            acumulado += individuo.fitness();
-            if (acumulado >= punto) {
+            fitnessAcumulado += individuo.fitness();
+            if (fitnessAcumulado >= puntoSelección) {
                 return individuo;
             }
         }

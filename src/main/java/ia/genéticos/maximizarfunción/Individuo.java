@@ -6,10 +6,11 @@ import java.util.Random;
 public class Individuo {
     private final int[] cromosoma;
 
-    public Individuo(int tamaño) {
-        cromosoma = new int[tamaño];
+    public Individuo(int tamañoCromosoma) {
+        cromosoma = new int[tamañoCromosoma];
         Random random = new Random();
-        for (int i = 0; i < tamaño; i++) {
+
+        for (int i = 0; i < tamañoCromosoma; i++) {
             cromosoma[i] = random.nextInt(2);
         }
     }

@@ -1,0 +1,4 @@
+Maximizar función f(x) = x*x
+Encontrar el valor que maximice la función en el intervalo 0<=x<=31.
+Por el ancho del intervalo, se pueden representar los individuos utilizando 5 bits.
+2**5 = 32
