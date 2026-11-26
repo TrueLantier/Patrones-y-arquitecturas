@@ -53,6 +53,21 @@ public class AlgoritmoGenético {
         return población.get(población.size() - 1);
     }
 
+    // Otra forma de selección.
+    private Individuo selecciónTorneo(int tournamentSize) {
+        Individuo ganador = null;
+
+        for (int i = 0; i < tournamentSize; i++) {
+            Individuo candidato = población.get(random.nextInt(población.size()));
+            if (ganador == null || candidato.fitness() > ganador.fitness()) {
+
+                ganador = candidato;
+            }
+        }
+
+        return ganador;
+    }
+
     private int[] cruce(Individuo padreUno, Individuo padreDos) {
         int[] cromosomaUno = padreUno.getCromosoma();
         int[] cromosomaDos = padreDos.getCromosoma();
