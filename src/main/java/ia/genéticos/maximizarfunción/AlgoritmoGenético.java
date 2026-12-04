@@ -1,6 +1,6 @@
 package ia.genéticos.maximizarfunción;
 
-// Método de selección: ruleta.
+// Método de selección usado: ruleta.
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -51,21 +51,6 @@ public class AlgoritmoGenético {
         }
 
         return población.get(población.size() - 1);
-    }
-
-    // Otra forma de selección.
-    private Individuo selecciónTorneo(int tournamentSize) {
-        Individuo ganador = null;
-
-        for (int i = 0; i < tournamentSize; i++) {
-            Individuo candidato = población.get(random.nextInt(población.size()));
-            if (ganador == null || candidato.fitness() > ganador.fitness()) {
-
-                ganador = candidato;
-            }
-        }
-
-        return ganador;
     }
 
     private int[] cruce(Individuo padreUno, Individuo padreDos) {
@@ -127,4 +112,51 @@ public class AlgoritmoGenético {
 
         return getMejorIndividuo();
     }
+
+    // Otras formas de selección.
+    private Individuo selecciónTorneo(int tamañoTorneo) {
+        Individuo ganador = null;
+
+        for (int i = 0; i < tamañoTorneo; i++) {
+            Individuo candidato = población.get(random.nextInt(población.size()));
+            if (ganador == null || candidato.fitness() > ganador.fitness()) {
+
+                ganador = candidato;
+            }
+        }
+
+        return ganador;
+    }
+
+    private Individuo selecciónRango() {
+        List<Individuo> ordenado = new ArrayList<>(población);
+        ordenado.sort(Comparator.comparingInt(Individuo::fitness));
+        int totalRank = población.size() * (población.size() + 1) / 2;
+        double point = random.nextDouble(totalRank);
+        int accumulated = 0;
+
+        for (int i = 0; i < ordenado.size(); i++) {
+            int rank = i + 1;
+            accumulated += rank;
+            if (accumulated > point) {
+                return ordenado.get(i);
+            }
+        }
+
+        return ordenado.get(ordenado.size() - 1);
+    }
+
+    private Individuo selecciónTruncado(double percentage) {
+        List<Individuo> sorted = new ArrayList<>(población);
+        sorted.sort(Comparator.comparingInt(Individuo::fitness).reversed());
+        int limit = Math.max(1, (int) Math.ceil(población.size() * percentage));
+
+        return sorted.get(random.nextInt(limit));
+    }
+
+    private Individuo selecciónRandom() {
+        return población.get(random.nextInt(población.size()));
+    }
+
+
 }
